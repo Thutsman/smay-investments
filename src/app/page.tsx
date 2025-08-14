@@ -1,103 +1,93 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { ServicesOverview } from "@/components/sections/services-overview";
+import { FeaturedProjects } from "@/components/sections/featured-projects";
+import { TestimonialsSection } from "@/components/sections/testimonials-section";
+import { ContactSection } from "@/components/sections/contact-section";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="font-sans">
+      {/* Hero Section */}
+      <section className="relative isolate overflow-hidden bg-[url('/images/hero-bg.jpg')] bg-cover bg-center">
+        <div className="absolute inset-0 bg-[color:rgba(11,31,58,0.60)]" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center animate-fade-up" style={{ animationDuration: "700ms", animationTimingFunction: "cubic-bezier(0.22,1,0.36,1)" }}>
+            <h1 className="text-4xl md:text-5xl font-bold leading-tight text-white">
+              Shaping Africa’s Built Environment
+            </h1>
+            <p className="mt-4 text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
+              <span className="block">SMAY delivers expert consulting across Quantity Surveying, Civil & Structural Engineering, Electrical Engineering, Town Planning,</span>
+              <span className="block md:mt-1">Environmental Management, Occupational Health & Safety, and Project Management — driving sustainable infrastructure and client success.</span>
+            </p>
+            <div className="mt-8 flex justify-center gap-4 flex-wrap">
+              <Button asChild variant="gold">
+                <Link href="/contact">Start a conversation</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/downloads">Download company profile</Link>
+              </Button>
+            </div>
+            <a href="#intro" className="mt-10 inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <span className="text-sm">Explore services</span>
+            </a>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Intro Section */}
+      <section id="intro" className="mx-auto max-w-6xl px-6 py-16">
+        <div className="grid gap-8 md:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-semibold text-[var(--brand-navy)]">A multidisciplinary partner</h2>
+            <p className="mt-4 text-[var(--brand-charcoal)]/80">
+              We bring together strategy, project delivery, and technical expertise across sectors.
+              Our integrated approach helps clients move from idea to impact with clarity and pace.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-lg border p-6 transition-transform duration-200 hover:-translate-y-0.5">
+              <p className="text-sm font-medium">Strategy & Advisory</p>
+              <p className="mt-2 text-sm text-[var(--brand-charcoal)]/70">Sector analysis, feasibility, operating models.</p>
+            </div>
+            <div className="rounded-lg border p-6 transition-transform duration-200 hover:-translate-y-0.5">
+              <p className="text-sm font-medium">Programme Delivery</p>
+              <p className="mt-2 text-sm text-[var(--brand-charcoal)]/70">PMO, governance, change, benefits realisation.</p>
+            </div>
+            <div className="rounded-lg border p-6 transition-transform duration-200 hover:-translate-y-0.5">
+              <p className="text-sm font-medium">Digital & Data</p>
+              <p className="mt-2 text-sm text-[var(--brand-charcoal)]/70">Modern platforms, analytics, automation.</p>
+            </div>
+            <div className="rounded-lg border p-6 transition-transform duration-200 hover:-translate-y-0.5">
+              <p className="text-sm font-medium">Infrastructure</p>
+              <p className="mt-2 text-sm text-[var(--brand-charcoal)]/70">Capital projects, asset management, ESG.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ServicesOverview />
+
+      <FeaturedProjects />
+
+      <TestimonialsSection />
+
+      <ContactSection />
+      {/* CTA Section */}
+      <section className="bg-secondary/30">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-xl border bg-background p-8 md:flex-row md:items-center">
+            <div>
+              <h3 className="text-xl font-semibold text-[var(--brand-navy)]">Ready to collaborate?</h3>
+              <p className="mt-2 text-[var(--brand-charcoal)]/80">Let’s discuss your project and how we can help.</p>
+            </div>
+            <Button asChild className="bg-[var(--brand-gold)] text-[var(--brand-navy)] hover:bg-[#d6ba5b] transition-colors">
+              <Link href="/contact">Contact us</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
